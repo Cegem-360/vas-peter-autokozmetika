@@ -9,7 +9,7 @@
 @endphp
 <title>{{ $metaTitle ?? $defaultTitle }}</title>
 <meta name="description" content="{{ $metaDescription ?? $defaultDescription }}">
-@if(!empty($googleSearchConsoleMeta))<meta name="google-site-verification" content="{{ $googleSearchConsoleMeta }}">@endif
+<meta name="google-site-verification" content="{{ $googleSearchConsoleMeta ?: 'YgFVA1JnsFJyJN-GoM4-xWPl4jUU7BAVz3TipP-CmBg' }}">
 @include('partials.seo-head', ['extraSchemas' => [[
     '@context' => 'https://schema.org',
     '@type' => 'BreadcrumbList',

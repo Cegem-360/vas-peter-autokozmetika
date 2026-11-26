@@ -14,6 +14,7 @@ class SeoTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('<link rel="canonical"', false)
+            ->assertSee('<meta name="google-site-verification" content="YgFVA1JnsFJyJN-GoM4-xWPl4jUU7BAVz3TipP-CmBg">', false)
             ->assertSee('property="og:title"', false)
             ->assertSee('"@type":"AutomotiveBusiness"', false)
             ->assertSee('"@type":"FAQPage"', false)

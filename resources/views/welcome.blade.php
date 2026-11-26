@@ -25,7 +25,7 @@
 @endphp
 <title>{{ $metaTitle ?? $defaultTitle }}</title>
 <meta name="description" content="{{ $metaDescription ?? $defaultDescription }}">
-@if(!empty($googleSearchConsoleMeta))<meta name="google-site-verification" content="{{ $googleSearchConsoleMeta }}">@endif
+<meta name="google-site-verification" content="{{ $googleSearchConsoleMeta ?: 'YgFVA1JnsFJyJN-GoM4-xWPl4jUU7BAVz3TipP-CmBg' }}">
 @include('partials.seo-head', ['extraSchemas' => [$faqSchema]])
 <link rel="preload" as="image" href="{{ asset('images/homepage/hero-banner.webp') }}" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
