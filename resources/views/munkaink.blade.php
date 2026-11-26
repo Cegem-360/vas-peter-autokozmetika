@@ -3,9 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ $metaTitle ?? 'Munkáink — Vas Péter Prémium Autókozmetika' }}</title>
-<meta name="description" content="{{ $metaDescription ?? 'Vas Péter Prémium Autókozmetika referenciái — kerámia bevonat, fényezéskorrekció és prémium autókozmetikai munkáink galériája.' }}">
+@php
+    $defaultTitle = 'Referenciák: kerámia bevonat és polírozás | Vas Péter Autókozmetika';
+    $defaultDescription = 'Több mint 80 fotó elkészült munkáinkról: kerámia bevonat, fényezéskorrekció, polírozás és belső autókozmetika Kispesten, Budapest XIX. kerületében.';
+@endphp
+<title>{{ $metaTitle ?? $defaultTitle }}</title>
+<meta name="description" content="{{ $metaDescription ?? $defaultDescription }}">
 @if(!empty($googleSearchConsoleMeta))<meta name="google-site-verification" content="{{ $googleSearchConsoleMeta }}">@endif
+@include('partials.seo-head', ['extraSchemas' => [[
+    '@context' => 'https://schema.org',
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Főoldal', 'item' => route('home')],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Munkáink', 'item' => route('munkaink')],
+    ],
+]]])
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -217,6 +229,8 @@ body::before{
 .reveal.visible{opacity:1;transform:translateY(0)}
 .reveal-delay-1{transition-delay:.15s}
 .reveal-delay-2{transition-delay:.3s}
+.footer-nap{margin-bottom:.8rem}
+.footer-nap a{color:inherit;text-decoration:none}
 </style>
 @if(!empty($gaTrackingId))
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gaTrackingId }}"></script>
@@ -264,7 +278,7 @@ body::before{
       <div class="gallery-grid">
         @for($i = 1; $i <= 9; $i++)
         <a href="{{ asset('images/references/keramia-bevonat-' . $i . '.webp') }}" class="reveal lightbox-trigger">
-          <img src="{{ asset('images/references/keramia-bevonat-' . $i . '.webp') }}" alt="Kerámia bevonat referencia {{ $i }}" loading="lazy">
+          <img src="{{ asset('images/references/keramia-bevonat-' . $i . '.webp') }}" alt="Kerámia bevonat referencia – Vas Péter Prémium Autókozmetika, Budapest ({{ $i }})" width="1600" height="1200" loading="lazy" decoding="async">
         </a>
         @endfor
       </div>
@@ -275,7 +289,7 @@ body::before{
       <div class="gallery-grid">
         @for($i = 1; $i <= 76; $i++)
         <a href="{{ asset('images/references/tovabbi-munka-' . $i . '.webp') }}" class="reveal lightbox-trigger">
-          <img src="{{ asset('images/references/tovabbi-munka-' . $i . '.webp') }}" alt="Referencia munka {{ $i }}" loading="lazy">
+          <img src="{{ asset('images/references/tovabbi-munka-' . $i . '.webp') }}" alt="Autókozmetikai referencia munka – Vas Péter Prémium Autókozmetika, Budapest ({{ $i }})" width="1024" height="768" loading="lazy" decoding="async">
         </a>
         @endfor
       </div>
@@ -304,6 +318,7 @@ body::before{
 <footer class="footer">
   <div class="container">
     <div class="footer-logo">Vas Péter — Prémium Autókozmetika</div>
+    <p class="footer-nap">1194 Budapest (Kispest), Sólyom köz 2. &nbsp;|&nbsp; <a href="tel:+36705585353">+36 70 558 5353</a> &nbsp;|&nbsp; Kizárólag előzetes időpont-egyeztetéssel</p>
     <p>Minden jog fenntartva &copy; {{ date('Y') }} &nbsp;|&nbsp; Weboldalt készítette: <a href="https://cegem360.hu" target="_blank" rel="noopener" class="footer-credit"><img src="{{ asset('images/cegem360-logo.png') }}" alt="Cégem 360"> Cégem 360 Kft.</a></p>
   </div>
 </footer>

@@ -3,9 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ $metaTitle ?? 'Vas Péter Prémium Autókozmetika — 30 év szakértelem, prémium minőség' }}</title>
-<meta name="description" content="{{ $metaDescription ?? 'Vas Péter Prémium Autókozmetika — 30 év szakértelem, kizárólag prémium minőség. Kerámia bevonat, fényezéskorrekció, belső kozmetika Budapesten.' }}">
+@php
+    $defaultTitle = 'Autókozmetika Kispest, Budapest XIX. – Kerámia bevonat | Vas Péter';
+    $faqs = [
+        'Hol található az autókozmetika?' => 'Műhelyünk Kispesten, az 1194 Budapest, Sólyom köz 2. szám alatt található, a XIX. kerületben. Pestszentlőrincről, Wekerletelepről, a XVIII. és a XX. kerületből is néhány perc alatt elérhető.',
+        'Mennyibe kerül a kerámia bevonat?' => 'Az ár az autó méretétől, a fényezés állapotától és a szükséges előkészítéstől (fényezéskorrekció, polírozás) függ. Pontos árat telefonos egyeztetés vagy személyes felmérés alapján adunk.',
+        'Mi a különbség a fényezéskorrekció és a kerámia bevonat között?' => 'A fényezéskorrekció gépi polírozással eltávolítja a karcokat, örvénynyomokat és az oxidációt, így visszaadja a gyári fényt. A kerámia bevonat ezt a felújított felületet védi tartósan az időjárás és a szennyeződések ellen, és megkönnyíti a tisztítást.',
+        'Kell előre időpontot foglalni?' => 'Igen, kizárólag előre egyeztetett időpontban dolgozunk, hogy minden autóra teljes figyelmet fordíthassunk. Időpontot a +36 70 558 5353-as telefonszámon foglalhat.',
+        'Mit tartalmaz a komplett prémium kezelés?' => 'Külső és belső mélytisztítást, fényezéskorrekciót és védőbevonatot egyben, valamint a belső tér, a motortér és a felnik részletes tisztítását igény szerint.',
+    ];
+    $faqSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => collect($faqs)->map(fn (string $answer, string $question): array => [
+            '@type' => 'Question',
+            'name' => $question,
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $answer],
+        ])->values()->all(),
+    ];
+    $defaultDescription = 'Prémium autókozmetika Kispesten (Budapest XIX.): kerámia bevonat, fényezéskorrekció, gépi polírozás, belső kozmetika és bőrápolás. 30 év tapasztalat, 5.0 Google értékelés.';
+@endphp
+<title>{{ $metaTitle ?? $defaultTitle }}</title>
+<meta name="description" content="{{ $metaDescription ?? $defaultDescription }}">
 @if(!empty($googleSearchConsoleMeta))<meta name="google-site-verification" content="{{ $googleSearchConsoleMeta }}">@endif
+@include('partials.seo-head', ['extraSchemas' => [$faqSchema]])
+<link rel="preload" as="image" href="{{ asset('images/homepage/hero-banner.webp') }}" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -138,12 +160,12 @@ body::before{
 }
 .hero-badge::before,.hero-badge::after{content:'';width:40px;height:1px;background:var(--gold)}
 
-.hero h1{
+.hero-title{
   font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5rem);
   font-weight:400;line-height:1.1;margin-bottom:1rem;
   opacity:0;animation:fadeUp 1.2s .5s forwards;
 }
-.hero h1 em{font-style:italic;color:var(--gold);font-weight:500}
+.hero-title em{font-style:italic;color:var(--gold);font-weight:500}
 
 .hero-subtitle{
   font-family:var(--font-body);font-size:clamp(1.1rem,2vw,1.5rem);
@@ -408,6 +430,21 @@ body::before{
 }
 .pricing-cta{margin-top:2.5rem}
 
+.contact-detail-text small{display:block;font-family:var(--font-sans);font-size:.7rem;color:var(--text-muted);margin-top:.2rem}
+.footer-nap{margin-bottom:.8rem}
+.footer-nap a{color:inherit;text-decoration:none}
+/* ══════════ FAQ ══════════ */
+.faq-list{max-width:800px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:1.5rem 2.5rem 1.5rem 0;position:relative;
+  font-family:var(--font-display);font-size:1.25rem;font-weight:400;color:var(--text-primary);
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';position:absolute;right:0;top:1.3rem;color:var(--gold);font-size:1.5rem;transition:transform .3s}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{font-size:1.15rem;color:var(--text-secondary);font-weight:300;line-height:1.8;padding:0 0 1.5rem}
+
 /* ══════════ CONTACT ══════════ */
 .contact{background:var(--bg-secondary)}
 .contact-grid{
@@ -569,6 +606,7 @@ body::before{
       <li><a href="#referenciak">Referenciák</a></li>
       <li><a href="#velemenyek">Vélemények</a></li>
       <li><a href="#arak">Árak</a></li>
+      <li><a href="#gyik">GYIK</a></li>
       <li><a href="#kapcsolat" class="nav-cta">Időpontfoglalás</a></li>
     </ul>
     <button class="menu-toggle" id="menuToggle" aria-label="Menü">
@@ -586,8 +624,8 @@ body::before{
     <div class="hero-line"></div>
   </div>
   <div class="hero-content">
-    <div class="hero-badge">30 éve a szakmában</div>
-    <h1>A tökéletesség<br>nem <em>véletlenül</em> születik</h1>
+    <h1 class="hero-badge">Prémium autókozmetika Kispesten · 30 éve</h1>
+    <p class="hero-title">A tökéletesség<br>nem <em>véletlenül</em> születik</p>
     <p class="hero-subtitle">Ahol a szaktudás, a figyelem és a szenvedély találkozik — ott kezdődik a prémium.</p>
     <div class="hero-actions">
       <a href="tel:+36705585353" class="btn-primary">Időpontot kérek</a>
@@ -626,7 +664,7 @@ body::before{
       <div class="philosophy-divider"></div>
       <div class="reveal reveal-delay-2">
         <div class="philosophy-image">
-          <img src="{{ asset('images/homepage/luxury-leather-interior.webp') }}" alt="Prémium bőr belső felújítás" loading="lazy">
+          <img src="{{ asset('images/homepage/luxury-leather-interior.webp') }}" alt="Prémium bőr belső felújítás" width="1600" height="1200" loading="lazy" decoding="async">
         </div>
         <div class="philosophy-quote">
           „A szolgáltatásért kell fizetni — az élmény az ajándék. A minőségért elkérjük az árat, és minden forintot visszaadunk a munkánkban."
@@ -640,15 +678,15 @@ body::before{
 <!-- Showcase Strip -->
 <div class="showcase">
   <div class="showcase-item">
-    <img src="{{ asset('images/homepage/audi-sq7-exterior.webp') }}" alt="Audi SQ7 kerámia bevonat" loading="lazy">
+    <img src="{{ asset('images/homepage/audi-sq7-exterior.webp') }}" alt="Audi SQ7 kerámia bevonat" width="1600" height="1200" loading="lazy" decoding="async">
     <span class="showcase-label">Külső védelem</span>
   </div>
   <div class="showcase-item">
-    <img src="{{ asset('images/homepage/bmw-x1-exterior.webp') }}" alt="BMW X1 fényezéskorrekció" loading="lazy">
+    <img src="{{ asset('images/homepage/bmw-x1-exterior.webp') }}" alt="BMW X1 fényezéskorrekció" width="1600" height="1200" loading="lazy" decoding="async">
     <span class="showcase-label">Fényezéskorrekció</span>
   </div>
   <div class="showcase-item">
-    <img src="{{ asset('images/homepage/porsche-interior.webp') }}" alt="Porsche Cayenne belső kozmetika" loading="lazy">
+    <img src="{{ asset('images/homepage/porsche-interior.webp') }}" alt="Porsche Cayenne belső kozmetika" width="1600" height="1200" loading="lazy" decoding="async">
     <span class="showcase-label">Belső kozmetika</span>
   </div>
 </div>
@@ -672,15 +710,15 @@ body::before{
       <div class="service-card reveal reveal-delay-1">
         <span class="service-number">02</span>
         <div class="service-icon">&#9670;</div>
-        <h3>Fényezéskorrekció</h3>
+        <h3>Fényezéskorrekció és polírozás</h3>
         <p>Gépi polírozással eltüntetjük a karcokat, örvénynyomokat és oxidációt. Visszaadjuk a fényezés gyári ragyogását — mintha most gurult volna le a szalonból.</p>
         <span class="service-tag">Gyári fény visszaállítás</span>
       </div>
       <div class="service-card reveal reveal-delay-2">
         <span class="service-number">03</span>
         <div class="service-icon">&#9670;</div>
-        <h3>Prémium belső kozmetika</h3>
-        <p>Részletes mélytisztítás minden szegletben. A belső tér szalonállapotúvá válik: kárpitok, műszerfal, ajtóbélések, szellőzők — minden apró részlet tökéletes lesz.</p>
+        <h3>Belső autókozmetika és bőrápolás</h3>
+        <p>Részletes mélytisztítás minden szegletben. A belső tér szalonállapotúvá válik: kárpitok, bőrülések, műszerfal, ajtóbélések, szellőzők — minden apró részlet tökéletes lesz.</p>
         <span class="service-tag">Szalonállapot</span>
       </div>
       <div class="service-card reveal">
@@ -718,26 +756,26 @@ body::before{
     </div>
     <div class="references-gallery">
       <a href="{{ asset('images/references/keramia-bevonat-1.webp') }}" class="reveal lightbox-trigger">
-        <img src="{{ asset('images/references/keramia-bevonat-1.webp') }}" alt="Kerámia bevonat referencia 1" loading="lazy">
+        <img src="{{ asset('images/references/keramia-bevonat-1.webp') }}" alt="Kerámia bevonat autóra – Kispest, Budapest XIX. referencia 1" width="1600" height="1200" loading="lazy" decoding="async">
       </a>
       <a href="{{ asset('images/references/keramia-bevonat-2.webp') }}" class="reveal reveal-delay-1 lightbox-trigger">
-        <img src="{{ asset('images/references/keramia-bevonat-2.webp') }}" alt="Kerámia bevonat referencia 2" loading="lazy">
+        <img src="{{ asset('images/references/keramia-bevonat-2.webp') }}" alt="Kerámia bevonat autóra – Kispest, Budapest XIX. referencia 2" width="1600" height="1200" loading="lazy" decoding="async">
       </a>
       <a href="{{ asset('images/references/keramia-bevonat-3.webp') }}" class="reveal reveal-delay-2 lightbox-trigger">
-        <img src="{{ asset('images/references/keramia-bevonat-3.webp') }}" alt="Kerámia bevonat referencia 3" loading="lazy">
+        <img src="{{ asset('images/references/keramia-bevonat-3.webp') }}" alt="Kerámia bevonat autóra – Kispest, Budapest XIX. referencia 3" width="1600" height="1200" loading="lazy" decoding="async">
       </a>
       <a href="{{ asset('images/references/keramia-bevonat-4.webp') }}" class="reveal lightbox-trigger">
-        <img src="{{ asset('images/references/keramia-bevonat-4.webp') }}" alt="Kerámia bevonat referencia 4" loading="lazy">
+        <img src="{{ asset('images/references/keramia-bevonat-4.webp') }}" alt="Kerámia bevonat autóra – Kispest, Budapest XIX. referencia 4" width="1600" height="1200" loading="lazy" decoding="async">
       </a>
       <a href="{{ asset('images/references/keramia-bevonat-5.webp') }}" class="reveal reveal-delay-1 lightbox-trigger">
-        <img src="{{ asset('images/references/keramia-bevonat-5.webp') }}" alt="Kerámia bevonat referencia 5" loading="lazy">
+        <img src="{{ asset('images/references/keramia-bevonat-5.webp') }}" alt="Kerámia bevonat autóra – Kispest, Budapest XIX. referencia 5" width="1600" height="1200" loading="lazy" decoding="async">
       </a>
       <a href="{{ asset('images/references/keramia-bevonat-6.webp') }}" class="reveal reveal-delay-2 lightbox-trigger">
-        <img src="{{ asset('images/references/keramia-bevonat-6.webp') }}" alt="Kerámia bevonat referencia 6" loading="lazy">
+        <img src="{{ asset('images/references/keramia-bevonat-6.webp') }}" alt="Kerámia bevonat autóra – Kispest, Budapest XIX. referencia 6" width="1600" height="1200" loading="lazy" decoding="async">
       </a>
     </div>
     <div class="references-cta reveal">
-      <a href="{{ url('/munkáink') }}" class="btn-secondary">Összes munkánk megtekintése &nbsp;&#8594;</a>
+      <a href="{{ route('munkaink') }}" class="btn-secondary">Összes munkánk megtekintése &nbsp;&#8594;</a>
     </div>
   </div>
 </section>
@@ -826,6 +864,24 @@ body::before{
   </div>
 </section>
 
+<!-- FAQ -->
+<section class="faq section-pad" id="gyik">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-overline">Gyakori kérdések</span>
+      <h2 class="section-title">Kerámia bevonat és autókozmetika <span class="gold">Kispesten</span></h2>
+    </div>
+    <div class="faq-list reveal">
+      @foreach($faqs as $question => $answer)
+      <details class="faq-item">
+        <summary>{{ $question }}</summary>
+        <p>{{ $answer }}</p>
+      </details>
+      @endforeach
+    </div>
+  </div>
+</section>
+
 <!-- Contact -->
 <section class="contact section-pad" id="kapcsolat">
   <div class="container">
@@ -853,7 +909,8 @@ body::before{
           <div class="contact-detail-icon">&#9678;</div>
           <div class="contact-detail-text">
             <span>Cím</span>
-            1194 Budapest, Sólyom köz 2.
+            <a href="https://www.google.com/maps/search/?api=1&query=1194+Budapest+S%C3%B3lyom+k%C3%B6z+2." target="_blank" rel="noopener">1194 Budapest, Sólyom köz 2.</a>
+            <small>Kispest, XIX. kerület</small>
           </div>
         </div>
       </div>
@@ -867,7 +924,7 @@ body::before{
           <p>Hívjon bizalommal, és találjuk meg a legmegfelelőbb időpontot az Ön autója számára.</p>
         </div>
         <div class="contact-image">
-          <img src="{{ asset('images/homepage/engine-bay.webp') }}" alt="Professzionális motortér tisztítás" loading="lazy">
+          <img src="{{ asset('images/homepage/engine-bay.webp') }}" alt="Professzionális motortér tisztítás" width="1600" height="1200" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -878,6 +935,7 @@ body::before{
 <footer class="footer">
   <div class="container">
     <div class="footer-logo">Vas Péter — Prémium Autókozmetika</div>
+    <p class="footer-nap">1194 Budapest (Kispest), Sólyom köz 2. &nbsp;|&nbsp; <a href="tel:+36705585353">+36 70 558 5353</a> &nbsp;|&nbsp; Kizárólag előzetes időpont-egyeztetéssel</p>
     <p>Minden jog fenntartva &copy; {{ date('Y') }} &nbsp;|&nbsp; Weboldalt készítette: <a href="https://cegem360.hu" target="_blank" rel="noopener" class="footer-credit"><img src="{{ asset('images/cegem360-logo.png') }}" alt="Cégem 360"> Cégem 360 Kft.</a></p>
   </div>
 </footer>
